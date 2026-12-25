@@ -23,7 +23,7 @@ public abstract class Log {
      * Print du message
      */
     private static void println(String type, String tag, String message, String color){
-        System.out.println(color + LocalDateTime.now() + " - " + type + " " + message);
+        System.out.println(color + LocalDateTime.now() + " - " + type + " " + tag + " : " + message + LogColor.RESET);
     }
 
     /**
@@ -37,14 +37,14 @@ public abstract class Log {
      * Log.e --> Error
      */
     public static void e(String tag, String message){
-        println(CTE_LOG_ERROR, tag, message, LogColor.YELLOW);
+        println(CTE_LOG_ERROR, tag, message, LogColor.RED);
     }
 
     /**
      * Log.i --> Information
      */
     public static void i(String tag, String message){
-        println(CTE_LOG_INFORMATION, tag, message, LogColor.RED);
+        println(CTE_LOG_INFORMATION, tag, message, LogColor.YELLOW);
     }
 
     /**
