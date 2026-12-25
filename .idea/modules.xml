@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/NucleonLog.iml" filepath="$PROJECT_DIR$/NucleonLog.iml" />
+      <module fileurl="file://$PROJECT_DIR$/JavaLog.iml" filepath="$PROJECT_DIR$/JavaLog.iml" />
     </modules>
   </component>
 </project>

@@ -6,7 +6,7 @@ import java.awt.*;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("\n\n            Lancement de Nucleon Debug \n\n");
+        System.out.println("\n\n            Lancement de JavaLog \n\n");
 
 /*      Log.d("TOTO", "hello world !");
         Log.e("TOTO", "hello world !");
