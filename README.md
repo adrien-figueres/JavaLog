@@ -1,10 +1,10 @@
-# 🪵 JavaLog
+# JavaLog
 
-Une petite librairie de log pour Java, inspirée des `Log.d` / `Log.e` / `Log.i` d'Android.
+Une petite librairie de log pour Java, qui reprend l'idée des `Log.d`, `Log.e` et `Log.i` d'Android.
 
-Vos `System.out.println` se perdent dans la console ? JavaLog leur ajoute une couleur, la date et l'heure, un niveau et un tag. Deux classes, aucune dépendance.
+Quand on débogue à coups de `System.out.println`, on finit vite par ne plus s'y retrouver dans la console. Ici, chaque message s'affiche avec sa couleur, la date et l'heure, son niveau et un tag. Le tout tient en deux classes, sans dépendance.
 
-## 👀 Aperçu
+## À quoi ça ressemble
 
 ```java
 import Log.Log;
@@ -14,7 +14,7 @@ Log.i("Demo", "Application lancée");
 Log.e("Demo", "Fichier introuvable");
 ```
 
-Dans la console (les couleurs en plus) :
+Ce qui donne dans la console, avec les couleurs en plus :
 
 ```text
 2026-12-25T15:53:11.479793300 - [N.DEBUG] Demo : Valeur de x : 42
@@ -22,27 +22,25 @@ Dans la console (les couleurs en plus) :
 2026-12-25T15:53:11.484841500 - [N.ERROR] Demo : Fichier introuvable
 ```
 
-## 🚀 Installation
+## Installation
 
-Il vous faut un JDK 11 ou plus récent.
-
-Récupérez le projet :
+Il faut un JDK 11 ou plus récent. Commencez par récupérer le projet :
 
 ```bash
 git clone https://github.com/adrien-figueres/JavaLog.git
 cd JavaLog
 ```
 
-Copiez ensuite le dossier `src/Log` dans les sources de votre projet, et c'est prêt.
+Le plus simple est ensuite de copier le dossier `src/Log` dans les sources de votre projet.
 
-Vous préférez un `.jar` ? Générez-le, puis ajoutez-le au classpath de votre projet :
+Si vous préférez passer par un `.jar`, ces deux commandes le créent dans `out/`. Il reste à l'ajouter au classpath de votre projet :
 
 ```bash
 javac -encoding UTF-8 -d out/lib src/Log/*.java
 jar --create --file out/javalog.jar -C out/lib .
 ```
 
-## 📖 Utilisation
+## Utilisation
 
 ### Écrire un message
 
@@ -52,11 +50,11 @@ jar --create --file out/javalog.jar -C out/lib .
 | `Log.i(tag, message)` | Information | Jaune |
 | `Log.e(tag, message)` | Erreur | Rouge |
 
-Comme sous Android, le premier paramètre est un tag qui indique d'où vient le message.
+Le tag sert à savoir d'où vient le message, comme sous Android. En général, on y met le nom de la classe.
 
 ### Suivre ses objets
 
-JavaLog peut aussi garder une trace des objets que vous créez, pour tous les afficher d'un coup. Il suffit d'hériter de `Log` et d'appeler `memObject(this)` dans le constructeur :
+On peut aussi garder une trace des objets créés pendant l'exécution et les afficher tous en une fois. Pour ça, la classe doit hériter de `Log` et appeler `memObject(this)` dans son constructeur :
 
 ```java
 import Log.Log;
@@ -76,7 +74,7 @@ public class Voiture extends Log {
 }
 ```
 
-Puis, n'importe où dans votre code :
+Ensuite, `printAllObjectInMemory()` affiche tout ce qui a été enregistré :
 
 ```java
 new Voiture("Clio");
@@ -90,23 +88,24 @@ Log.printAllObjectInMemory();
 2026-12-25T15:53:11.486845300 - [N.OBJECT] OBJECT_DETAILS : Voiture{modele='208'}
 ```
 
-💡 Pensez à redéfinir `toString()`, sinon vous obtiendrez quelque chose comme `Voiture@75b84c92`.
+L'affichage passe par `toString()`. Si vous ne la redéfinissez pas, vous verrez quelque chose comme `Voiture@75b84c92`, ce qui n'aide pas beaucoup.
 
-## 🎮 Essayer la démo
+## Essayer la démo
 
-Ouvrez le projet dans IntelliJ IDEA et lancez `Main`, ou passez par le terminal :
+Le projet s'ouvre directement dans IntelliJ IDEA, où il suffit de lancer `Main`. Depuis un terminal :
 
 ```bash
 javac -encoding UTF-8 -d out/demo -sourcepath src src/Main.java
 java -cp out/demo Main
 ```
 
-## ⚠️ Bon à savoir
+## Bon à savoir
 
-- Les objets passés à `memObject` restent en mémoire jusqu'à la fin du programme. À réserver au débogage.
-- Les couleurs nécessitent une console compatible avec les codes ANSI.
+Les objets passés à `memObject` restent en mémoire jusqu'à la fin du programme, donc mieux vaut s'en servir uniquement pour déboguer.
 
-## 🗂️ Structure du projet
+Si des caractères bizarres comme `[0;36m` apparaissent à la place des couleurs, c'est que votre console ne gère pas les codes ANSI.
+
+## Structure du projet
 
 ```text
 src/
@@ -118,6 +117,6 @@ src/
 └── Main.java           # La démo
 ```
 
-## 🤝 Contribuer
+## Contribuer
 
-Une idée, un bug ? Ouvrez une [issue](https://github.com/adrien-figueres/JavaLog/issues) ou proposez une pull request !
+Si vous trouvez un bug ou si vous avez une idée, vous pouvez ouvrir une [issue](https://github.com/adrien-figueres/JavaLog/issues) ou envoyer une pull request.
